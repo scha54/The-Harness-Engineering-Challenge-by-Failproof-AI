@@ -1,0 +1,277 @@
+import type { Flight, Hotel, ItineraryDay, TripRequest } from './types.js';
+
+export const SEEDED_HOTELS: Hotel[] = [
+  {
+    id: 'goa-azure-cove',
+    name: 'Azure Cove Beachfront Hotel',
+    city: 'Goa',
+    area: 'Candolim, North Goa',
+    pricePerNightInr: 4400,
+    rating: 4.7,
+    reviewCount: 412,
+    roomsAvailable: 5,
+    soldOutDates: [],
+    amenities: ['Beachfront', 'Pool', 'Free Breakfast', 'Wi-Fi'],
+    highlight: 'Best value within ₹5,000/night — 2 min walk to Candolim Beach',
+    imageGradient: 'from-cyan-500 to-blue-600',
+  },
+  {
+    id: 'goa-palm-grove',
+    name: 'Palm Grove Boutique Stay',
+    city: 'Goa',
+    area: 'Baga-Calangute Belt',
+    pricePerNightInr: 4850,
+    rating: 4.5,
+    reviewCount: 289,
+    roomsAvailable: 3,
+    soldOutDates: [],
+    amenities: ['Boutique Courtyard', 'Scooter Rental', 'Cafe', 'Wi-Fi'],
+    highlight: 'Lively boutique stay near Baga nightlife & shacks',
+    imageGradient: 'from-emerald-500 to-teal-600',
+  },
+  {
+    id: 'goa-sea-breeze',
+    name: 'Sea Breeze Resort',
+    city: 'Goa',
+    area: 'Anjuna Cliffside',
+    pricePerNightInr: 4200,
+    rating: 4.4,
+    reviewCount: 198,
+    roomsAvailable: 0,
+    soldOutDates: ['2026-12-20', '2026-12-21', '2026-12-22'],
+    amenities: ['Cliff View', 'Pool', 'Sunset Deck'],
+    highlight: 'Popular cliffside stay (Sold out for Dec 20–22 peak dates)',
+    imageGradient: 'from-amber-500 to-orange-600',
+  },
+  {
+    id: 'goa-taj-horizon',
+    name: 'Solstice Luxury Villas',
+    city: 'Goa',
+    area: 'Morjim, North Goa',
+    pricePerNightInr: 8900,
+    rating: 4.9,
+    reviewCount: 530,
+    roomsAvailable: 2,
+    soldOutDates: [],
+    amenities: ['Private Plunge Pool', 'Spa', 'Beach Cabana', 'Airport Transfer'],
+    highlight: 'Luxury tier — exceeds ₹5,000/night budget cap',
+    imageGradient: 'from-violet-500 to-indigo-600',
+  },
+  {
+    id: 'jaipur-haveli-courtyard',
+    name: 'Pink Heritage Haveli',
+    city: 'Jaipur',
+    area: 'Bani Park, Jaipur',
+    pricePerNightInr: 4300,
+    rating: 4.6,
+    reviewCount: 315,
+    roomsAvailable: 4,
+    soldOutDates: [],
+    amenities: ['Rooftop Dining', 'Heritage Courtyard', 'Free Breakfast'],
+    highlight: 'Restored sandstone haveli 10 min from Hawa Mahal',
+    imageGradient: 'from-rose-500 to-pink-600',
+  },
+  {
+    id: 'jaipur-amber-retreat',
+    name: 'Aravalli Courtyard Inn',
+    city: 'Jaipur',
+    area: 'Amer Road, Jaipur',
+    pricePerNightInr: 4900,
+    rating: 4.5,
+    reviewCount: 204,
+    roomsAvailable: 6,
+    soldOutDates: [],
+    amenities: ['Pool', 'Fort View', 'Cultural Evening'],
+    highlight: 'Scenic fort views within ₹5,000/night',
+    imageGradient: 'from-orange-500 to-red-500',
+  },
+  {
+    id: 'kochi-harbor-house',
+    name: 'Fort Kochi Harbor House',
+    city: 'Kochi',
+    area: 'Fort Kochi',
+    pricePerNightInr: 4100,
+    rating: 4.7,
+    reviewCount: 248,
+    roomsAvailable: 4,
+    soldOutDates: [],
+    amenities: ['Colonial Veranda', 'Ayurveda Spa', 'Free Breakfast'],
+    highlight: 'Steps from Chinese Fishing Nets & spice cafés',
+    imageGradient: 'from-teal-500 to-cyan-600',
+  },
+  {
+    id: 'manali-pine-crest',
+    name: 'Pine Crest Mountain Lodge',
+    city: 'Manali',
+    area: 'Old Manali',
+    pricePerNightInr: 3900,
+    rating: 4.6,
+    reviewCount: 276,
+    roomsAvailable: 5,
+    soldOutDates: [],
+    amenities: ['Mountain Balcony', 'Heated Rooms', 'Bonfire Lounge'],
+    highlight: 'Cozy cedar-wood rooms overlooking Beas valley',
+    imageGradient: 'from-sky-500 to-indigo-600',
+  },
+];
+
+export const SEEDED_FLIGHTS: Flight[] = [
+  {
+    id: 'flt-6e-314',
+    airline: 'IndiGo',
+    flightNumber: '6E-314',
+    origin: 'BLR',
+    destination: 'GOI',
+    departureTime: '07:20',
+    arrivalTime: '08:40',
+    duration: '1h 20m',
+    pricePerPersonInr: 3850,
+    seatsAvailable: 14,
+    cabinClass: 'Economy',
+  },
+  {
+    id: 'flt-ai-685',
+    airline: 'Air India',
+    flightNumber: 'AI-685',
+    origin: 'BLR',
+    destination: 'GOI',
+    departureTime: '11:10',
+    arrivalTime: '12:35',
+    duration: '1h 25m',
+    pricePerPersonInr: 4290,
+    seatsAvailable: 9,
+    cabinClass: 'Economy',
+  },
+  {
+    id: 'flt-qp-112',
+    airline: 'Akasa Air',
+    flightNumber: 'QP-112',
+    origin: 'BLR',
+    destination: 'JAI',
+    departureTime: '08:05',
+    arrivalTime: '10:45',
+    duration: '2h 40m',
+    pricePerPersonInr: 4950,
+    seatsAvailable: 11,
+    cabinClass: 'Economy',
+  },
+  {
+    id: 'flt-6e-519',
+    airline: 'IndiGo',
+    flightNumber: '6E-519',
+    origin: 'BLR',
+    destination: 'COK',
+    departureTime: '09:15',
+    arrivalTime: '10:25',
+    duration: '1h 10m',
+    pricePerPersonInr: 3200,
+    seatsAvailable: 18,
+    cabinClass: 'Economy',
+  },
+  {
+    id: 'flt-ai-401',
+    airline: 'Air India',
+    flightNumber: 'AI-401',
+    origin: 'BLR',
+    destination: 'KUU',
+    departureTime: '06:45',
+    arrivalTime: '10:15',
+    duration: '3h 30m',
+    pricePerPersonInr: 6400,
+    seatsAvailable: 6,
+    cabinClass: 'Economy',
+  },
+];
+
+export function buildDeterministicItinerary(trip: TripRequest): ItineraryDay[] {
+  const city = trip.destination;
+  const templates: Record<string, Omit<ItineraryDay, 'day' | 'date'>[]> = {
+    Goa: [
+      {
+        title: 'Arrival, Candolim Shoreline & Sunset Shack Dinner',
+        morning: 'Arrive at GOI, transfer to North Goa, check in & freshen up.',
+        afternoon: 'Relax along Candolim Beach and walk to Aguada Fort viewpoint.',
+        evening: 'Sunset seafood dinner at a beachfront shack in Candolim.',
+        estimatedCostInr: 2200,
+      },
+      {
+        title: 'Old Goa Heritage, Fontainhas & Anjuna Cliff Views',
+        morning: 'Explore Basilica of Bom Jesus and colorful Fontainhas Latin Quarter.',
+        afternoon: 'Artisanal Goan thali lunch in Panjim, then drive to Chapora Fort.',
+        evening: 'Golden-hour cliffside coffee at Anjuna and night market stroll.',
+        estimatedCostInr: 2600,
+      },
+      {
+        title: 'Coastal Morning Walk & Departure',
+        morning: 'Early beach walk, local bakery breakfast, and souvenir stop.',
+        afternoon: 'Check out by 11:00 AM and transfer to airport for return flight.',
+        evening: 'Arrive home with curated memories.',
+        estimatedCostInr: 1400,
+      },
+    ],
+    Jaipur: [
+      {
+        title: 'Pink City Bazaars & Hawa Mahal',
+        morning: 'Arrive in Jaipur, check into heritage haveli, masala chai welcome.',
+        afternoon: 'City Palace museum tour and Jantar Mantar observatory.',
+        evening: 'Hawa Mahal twilight view & Rajasthani thali dinner.',
+        estimatedCostInr: 2400,
+      },
+      {
+        title: 'Amer Fort & Nahargarh Sunset',
+        morning: 'Guided morning ascent of Amer Fort and Sheesh Mahal.',
+        afternoon: 'Stepwell visit at Panna Meena Ka Kund & block-print workshop.',
+        evening: 'Panoramic city sunset from Nahargarh Fort.',
+        estimatedCostInr: 2800,
+      },
+      {
+        title: 'Albert Hall & Departure',
+        morning: 'Morning stroll around Jal Mahal and Johari Bazaar.',
+        afternoon: 'Hotel check-out and airport transfer.',
+        evening: 'Return flight.',
+        estimatedCostInr: 1500,
+      },
+    ],
+  };
+
+  const cityDays = templates[city] ?? [
+    {
+      title: `Arrival & ${city} Orientation Walk`,
+      morning: `Arrive in ${city} and check into your selected accommodation.`,
+      afternoon: `Explore central ${city} landmarks and local cafés.`,
+      evening: `Welcome dinner featuring regional specialties.`,
+      estimatedCostInr: 2000,
+    },
+    {
+      title: `Signature ${city} Highlights`,
+      morning: `Morning guided cultural & scenic tour.`,
+      afternoon: `Local artisan market and afternoon leisure.`,
+      evening: `Sunset viewpoint and local dining.`,
+      estimatedCostInr: 2500,
+    },
+    {
+      title: `Leisure Morning & Departure`,
+      morning: `Breakfast at hotel and final sightseeing.`,
+      afternoon: `Check-out and return transfer.`,
+      evening: `Return journey complete.`,
+      estimatedCostInr: 1500,
+    },
+  ];
+
+  const startDate = new Date(`${trip.checkIn}T00:00:00Z`);
+  const totalDays = Math.max(1, trip.nights + 1);
+  const result: ItineraryDay[] = [];
+
+  for (let i = 0; i < totalDays; i++) {
+    const template = cityDays[i] ?? cityDays[cityDays.length - 1];
+    const d = new Date(startDate);
+    d.setUTCDate(startDate.getUTCDate() + i);
+    const isoDate = d.toISOString().slice(0, 10);
+    result.push({
+      day: i + 1,
+      date: isoDate,
+      ...template,
+    });
+  }
+  return result;
+}
